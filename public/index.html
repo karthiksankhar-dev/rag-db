@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Supermarket Chat</title>
+    <meta charset="utf-8">
+    <style>
+        body{font-family:Arial;background:#f7f7f9;display:flex;justify-content:center;padding:60px}
+        .box{background:#fff;width:640px;border-radius:10px;padding:26px 30px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+        textarea{width:100%;height:90px;border:1px solid #ccc;border-radius:6px;padding:10px;font-size:15px}
+        button{margin-top:12px;background:#10a37f;color:#fff;border:none;padding:12px 28px;font-size:15px;border-radius:6px;cursor:pointer}
+        .bubble{white-space:pre-wrap;margin-top:26px;font-size:16px;line-height:1.45}
+        table{border-collapse:collapse;font-size:15px;margin-top:14px}
+        th,td{border:1px solid #ddd;padding:6px 8px}
+        th{background:#fafafa}
+    </style>
+</head>
+<body>
+<div class="box"> 
+    <h2>🛒 Supermarket Chat</h2>
+    <form method="post" action="/chat">
+        <textarea name="q" placeholder="Ask anything that includes a customer name…" required>{{ prefill }}</textarea>
+        <button>Send</button>
+    </form>
+    {{ answer | safe }}
+</div>
+</body>
+</html>
